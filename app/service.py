@@ -16,7 +16,7 @@ def list_tasks(status: str | None = None, q: str | None = None) -> list[dict[str
         if status and task["status"] != status:
             continue
 
-        if needle and needle not in f"{task['title']}\n{task['description']}".casefold():
+        if needle and not any(needle in task[field].casefold() for field in ("title", "description")):
             continue
 
         filtered.append(task)

@@ -53,9 +53,10 @@ def complete_task(task_id: int) -> dict[str, Any] | None:
 
     for task in tasks:
         if task["id"] == task_id:
-            task["status"] = "done"
-            task["completed_at"] = datetime.now(timezone.utc).isoformat()
-            save_tasks(tasks)
+            if task["status"] != "done":
+                task["status"] = "done"
+                task["completed_at"] = datetime.now(timezone.utc).isoformat()
+                save_tasks(tasks)
             return task
 
     return None
